@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 144">
+<defs>
+ <linearGradient id="gold" x2=".7" y2="1"><stop stop-color="#fff0be"/><stop offset=".5" stop-color="#d4a65d"/><stop offset="1" stop-color="#80552f"/></linearGradient>
+ <linearGradient id="jade" x2="1" y2="1"><stop stop-color="#b8f2ed"/><stop offset=".45" stop-color="#58b1b5"/><stop offset="1" stop-color="#31517c"/></linearGradient>
+</defs>
+<g transform="translate(70 -12) scale(.82)">
+ <g fill="none" stroke="url(#gold)"><circle cx="48" cy="64" r="37" opacity=".85"/><circle cx="48" cy="64" r="32" opacity=".4"/></g>
+ <path d="M24 79c-8-21 4-37 22-42l-6-13 14 12 14-9-5 13 15 7-11 8-13-3c-13 4-17 14-13 23 4 8 14 9 23 3-5 14-22 20-34 11-9-7-10-20-4-29-10 7-10 17-6 25z" fill="url(#jade)" stroke="url(#gold)" stroke-width="2"/>
+ <path d="M56 42l8 3-8 2z" fill="#ffe6a4"/>
+</g>
+<text x="110" y="96" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="21" font-weight="bold" letter-spacing="1" textLength="180" lengthAdjust="spacingAndGlyphs">PERFECT WORLD</text>
+<path d="M20 104h180" stroke="url(#gold)" opacity=".8"/>
+<text x="110" y="125" text-anchor="middle" fill="#f9dfad" font-family="Georgia,serif" font-size="14" font-weight="bold" letter-spacing="1" textLength="182" lengthAdjust="spacingAndGlyphs">ДРАКОНЬЯ ГВАРДИЯ</text>
+</svg>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Angel PW — установка расширения для Perfect World</title>
+    <meta name="description" content="Angel PW — несколько аккаунтов pwonline.ru в одном браузере: переключение в один клик, удобные новости, лавка, подарки, промокоды и рутина модулями." />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#15131f;--panel:#211c2d;--line:#5e4865;--gold:#ffe6b5;--gold2:#d8b679;--muted:#b5a9c2;--violet:#c7a6ff;--red:#d97696}
+      *{box-sizing:border-box}
+      html,body{margin:0}
+      body{min-height:100vh;color:#ece2ee;font:17px/1.55 'PT Sans',Arial,sans-serif;background:radial-gradient(ellipse at 80% 0,#3a2a52 0,transparent 42%),radial-gradient(ellipse at 0 30%,#2b2140 0,transparent 38%),var(--bg);-webkit-font-smoothing:antialiased}
+      .sc{font-family:'Cormorant SC',Georgia,serif;letter-spacing:.08em}
+      a{color:var(--violet)}
+      .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+      header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid #5e4865;background:linear-gradient(100deg,#30203d,#20192f 65%,#2d213c);box-shadow:0 5px 18px #0c081b66}
+      header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+      .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--gold)}
+      .brand img{width:64px;height:42px}
+      .brand b{font:700 24px/1 'Cormorant SC',Georgia,serif;letter-spacing:.1em;color:var(--gold)}
+      .brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+      .top-link{color:var(--muted);text-decoration:none;font-size:14px}
+      .top-link:hover{color:var(--gold)}
+      .hero{position:relative;padding:64px 0 40px;text-align:center}
+      .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#8e60b72e 0,transparent 55%),repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px)}
+      .hero>*{position:relative}
+      .badge{display:inline-block;padding:5px 14px;border:1px solid var(--gold2);border-radius:20px;color:var(--gold);font:600 13px/1.4 'Cormorant SC',Georgia,serif;letter-spacing:.12em;text-transform:uppercase;background:#2b2037}
+      h1{margin:20px 0 0;font:700 clamp(34px,6vw,58px)/1.08 'Cormorant SC',Georgia,serif;letter-spacing:.06em;color:var(--gold);text-shadow:0 2px 18px #8e60b72e}
+      .lead{max-width:720px;margin:16px auto 0;color:#d9cce2;font-size:19px}
+      .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px 17px;border-radius:28px;text-decoration:none;font:700 18px/1 'Cormorant SC',Georgia,serif;letter-spacing:.1em;text-align:center;cursor:pointer;transition:filter .15s,transform .15s}
+      .btn:hover{filter:brightness(1.1);color:#fff}
+      .btn-gold{color:#2a1a0c;background:linear-gradient(180deg,#ffe9b9,#e2b977 55%,#f0cf92);border:2px solid #fff0c8;box-shadow:0 0 0 1px #8b6940,0 10px 26px #0a0718aa,inset 0 1px 0 #fff}
+      .btn-gold:hover{color:#2a1a0c}
+      .btn-outline{color:var(--gold);background:#2a2238;border:2px solid var(--gold2);box-shadow:0 0 0 1px #8b6940,0 10px 26px #0a0718aa}
+      .hint{margin-top:16px;color:var(--muted);font-size:14px}
+      .notice{display:none;max-width:640px;margin:22px auto 0;padding:14px 18px;border:1px solid #9a7852;border-radius:12px;background:#252033;color:#f2dfc2;font-size:15px}
+      .notice.on{display:block}
+      .section{padding:46px 0}
+      .section h2{margin:0 0 22px;font:700 28px/1.1 'Cormorant SC',Georgia,serif;letter-spacing:.08em;color:#f5d6a0;border-bottom:1px solid #846543;padding-bottom:10px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+      .card{padding:20px 18px;border:1px solid #51415d;border-radius:16px;background:linear-gradient(125deg,#2c2339,#211c2d)}
+      .card em{display:block;font:600 14px/1.5 'Cormorant SC',Georgia,serif;font-style:normal;letter-spacing:.1em;color:var(--violet);margin-bottom:8px}
+      .card b{display:block;font:600 20px/1.25 'Cormorant SC',Georgia,serif;letter-spacing:.04em;color:var(--gold);margin-bottom:8px}
+      .card p{margin:0;color:#cdc1d6;font-size:15px}
+      .steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+      .steps li{position:relative;padding:16px 18px 16px 62px;border:1px solid #51415d;border-radius:14px;background:linear-gradient(125deg,#2c2339,#211c2d);color:#e6dbeb}
+      .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);font:700 17px/1 'Cormorant SC',Georgia,serif;background:#30243b}
+      .steps b{color:var(--gold)}
+      code,kbd{padding:2px 7px;border-radius:6px;background:#2f2741;border:1px solid #51415d;color:#ffe6b5;font:14px/1.4 Consolas,monospace}
+      details{margin-top:14px;border:1px solid #51415d;border-radius:14px;background:#211c2d;overflow:hidden}
+      summary{padding:15px 18px;cursor:pointer;font:600 18px/1.2 'Cormorant SC',Georgia,serif;letter-spacing:.05em;color:#f2d6a2}
+      summary:hover{color:#fff}
+      details .body{padding:0 18px 18px;color:#cdc1d6;font-size:15px}
+      details .body p{margin:0 0 10px}
+      details .body ol{margin:0 0 12px;padding-left:22px}
+      details .body li{margin:6px 0}
+      .warn{padding:10px 14px;border-left:3px solid var(--red);border-radius:8px;background:#2a1d2c;color:#f0c7d4;font-size:14px}
+      footer{margin-top:30px;padding:26px 0 40px;border-top:1px solid #49394f;color:var(--muted);font-size:14px;text-align:center}
+      footer a{color:var(--violet);text-decoration:none}
+      footer a:hover{text-decoration:underline}
+      @media (max-width:600px){.hero{padding-top:44px}.btn{width:100%}.actions{flex-direction:column}.brand b{font-size:20px}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="" />
+          <span><b>ANGEL PW</b><small>The Angel Studio</small></span>
+        </a>
+        <a class="top-link" href="https://github.com/THE-ANGEL-AI/angel-pw-releases/releases/latest" target="_blank" rel="noopener">Релизы на GitHub</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <span class="badge">Расширение для Яндекс Браузера и Chrome</span>
+        <h1>Все аккаунты Perfect World<br />в одном браузере</h1>
+        <p class="lead">Angel PW — несколько аккаунтов pwonline.ru в одном браузере: переключение в один клик, удобные новости, лавка, подарки, промокоды и рутина модулями.</p>
+        <div class="actions">
+          <a class="btn btn-gold" data-store="yandex" href="#store">Установить в Яндекс Браузер</a>
+          <a class="btn btn-outline" data-store="chrome" href="#store">Установить в Chrome</a>
+        </div>
+        <p class="hint" id="store-hint">Установка в один клик из каталога. Обновления приходят автоматически.</p>
+        <div class="notice" id="store-notice">Расширение ещё не опубликовано в каталоге. Пока установите его вручную — инструкция ниже.</div>
+      </section>
+
+      <section class="section wrap">
+        <h2>Что умеет</h2>
+        <div class="cards">
+          <div class="card"><em>АККАУНТЫ</em><b>Переключение в один клик</b><p>Каждый аккаунт хранит свою сессию. Переключился в меню — вкладки сайта обновились под нужным героем.</p></div>
+          <div class="card"><em>ОФОРМЛЕНИЕ</em><b>Новый вид сайта</b><p>Новости, лавка, подарки, марафон и промокоды в тёмном оформлении. Старый вид возвращается одной кнопкой.</p></div>
+          <div class="card"><em>ПРОМОКОДЫ</em><b>Актуальные коды</b><p>Коды из новостей сайта со сроком действия и пометкой сервера. Активация сразу на выбранные аккаунты.</p></div>
+          <div class="card"><em>РУТИНА</em><b>Модули</b><p>Марафон и промокоды выполняются по очереди в отдельных окнах, не задевая вход в обычных вкладках.</p></div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="install">
+        <h2>Установка</h2>
+        <ol class="steps">
+          <li>Нажмите <b>«Установить в Яндекс Браузер»</b> — откроется страница расширения в каталоге.</li>
+          <li>Нажмите на странице каталога <b>«Установить»</b> или <b>«Добавить в Яндекс Браузер»</b>.</li>
+          <li>Откройте <b>pwonline.ru</b> и войдите в аккаунт — расширение запомнит сессию. Остальные аккаунты добавьте через меню в шапке сайта.</li>
+        </ol>
+
+        <details id="manual">
+          <summary>Ручная установка (для тестирования)</summary>
+          <div class="body">
+            <ol>
+              <li>Скачайте архив расширения со страницы <a href="https://github.com/THE-ANGEL-AI/angel-pw-releases/releases/latest" target="_blank" rel="noopener">релизов</a> и распакуйте его в отдельную папку.</li>
+              <li>Откройте <code>browser://extensions</code> в Яндекс Браузере или <code>chrome://extensions</code> в Chrome.</li>
+              <li>Включите <b>«Режим разработчика»</b>.</li>
+              <li>Нажмите <b>«Загрузить распакованное расширение»</b> и выберите папку с файлом <code>manifest.json</code>.</li>
+            </ol>
+            <p class="warn">Яндекс Браузер отключает расширения не из каталога при перезапуске. Для постоянной работы ставьте Angel PW из каталога — после публикации кнопки на этой странице начнут вести туда.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section wrap">
+        <h2>Частые вопросы</h2>
+        <details>
+          <summary>Нужно ли обновлять расширение вручную?</summary>
+          <div class="body"><p>Нет. При установке из каталога обновления приходят сами: новая версия появится в браузере через несколько часов после публикации.</p></div>
+        </details>
+        <details>
+          <summary>Работает ли расширение в Chrome?</summary>
+          <div class="body"><p>Да, Angel PW совместимо с Chrome и Яндекс Браузером. Кнопка установки откроет каталог выбранного браузера.</p></div>
+        </details>
+        <details>
+          <summary>Зачем расширению доступ к cookies и сайту?</summary>
+          <div class="body"><p>Расширение работает только с pwonline.ru и доменами входа (vkplay.ru, astrum-play.ru). Доступ к cookies нужен, чтобы хранить сессии аккаунтов в браузере и переключаться между ними. Данные никуда не отправляются, кроме запросов к сайту игры.</p></div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">Angel PW · The Angel Studio · <a href="https://github.com/THE-ANGEL-AI/angel-pw-releases" target="_blank" rel="noopener">Релизы</a></div>
+    </footer>
+
+    <script>
+      // Ссылки на каталоги расширений. Вписать после публикации:
+      // yandex  — страница в Opera Add-ons (addons.opera.com/ru/extensions/details/...)
+      // chrome  — страница в Chrome Web Store (chromewebstore.google.com/detail/...)
+      var STORES = { yandex: "", chrome: "" };
+      (function () {
+        var ua = navigator.userAgent || "";
+        var isYandex = /YaBrowser/i.test(ua);
+        var isChrome = /Chrome\//i.test(ua) && !/Edg|OPR|YaBrowser/i.test(ua);
+        var buttons = document.querySelectorAll("[data-store]");
+        var notice = document.getElementById("store-notice");
+        var hint = document.getElementById("store-hint");
+        var hasStore = !!(STORES.yandex || STORES.chrome);
+        if (!hasStore) hint.textContent = "Скоро в каталоге — пока можно установить вручную по инструкции ниже.";
+        for (var i = 0; i < buttons.length; i++) {
+          var btn = buttons[i];
+          var key = btn.getAttribute("data-store");
+          var url = STORES[key];
+          if (url) {
+            btn.href = url;
+            btn.removeAttribute("target");
+          }
+          if ((key === "yandex" && (isYandex || !isChrome)) || (key === "chrome" && isChrome)) {
+            btn.className = "btn btn-gold";
+            var other = document.querySelector('[data-store="' + (key === "yandex" ? "chrome" : "yandex") + '"]');
+            if (other) other.className = "btn btn-outline";
+          }
+          btn.addEventListener("click", function (e) {
+            var k = this.getAttribute("data-store");
+            if (STORES[k]) return;
+            e.preventDefault();
+            notice.classList.add("on");
+            var manual = document.getElementById("manual");
+            manual.open = true;
+            manual.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
